@@ -2,7 +2,7 @@ body {
   margin: 0;
   padding: 0;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: linear-gradient(to right, #1e293b 50%, #fafafa 50%);
+  background: #1e293b;
   font-size: 16px;
   min-height: 100vh;
   display: flex;
@@ -11,21 +11,31 @@ body {
 
 .metade-da-tela {
   box-sizing: border-box;
-  margin: 0;
-  padding: 30px;
+  padding: 0 60px;
   color: #fafafa;
-  background: linear-gradient(180deg, #0f172a 0%, #1e293b 45%, #0f172a 100%);
-  background-attachment: fixed;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: left;
-  width: 50%;
   font-size: 25px;
   position: relative;
   overflow: hidden;
+}
+
+.metade-da-tela::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.14) 0 34px, transparent 35px),
+    radial-gradient(circle at 72% 16%, rgba(26, 39, 72, 0.8) 0 56px, transparent 57px),
+    radial-gradient(circle at 78% 54%, rgba(15, 20, 40, 0.75) 0 30px, transparent 31px),
+    radial-gradient(circle at 24% 72%, rgba(56, 189, 248, 0.1) 0 22px, transparent 23px),
+    radial-gradient(circle at 58% 84%, rgba(26, 39, 72, 0.7) 0 44px, transparent 45px);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .metade-da-tela h1,
@@ -36,18 +46,8 @@ body {
 
 .metade-da-tela h6 {
   text-align: left;
+  margin-left: 20px;
   margin-top: 10px;
-}
-
-.linha {
-  position: absolute;
-  border-radius: 2px;
-  width: 300px;
-  height: 5px;
-  background: #091122;
-  bottom: 440px;
-  left: 30px;
-  z-index: 1;
 }
 
 .circulo {
@@ -84,19 +84,26 @@ body {
 
 .container {
   box-sizing: border-box;
-  box-shadow: #1e293b;
+  background-color: #ffffff;
+  border-radius: 30px;
+  box-shadow: 0px 0px 20px 5px rgb(0, 0, 0);
+  display: flex;
   align-items: center;
   justify-content: center;
   width: 50%;
-  margin: 0;
-  padding: 30px;
+  margin: 50px;
+  padding: 60px;
   color: #000000;
   text-align: center;
 }
 
+.login-form {
+  width: 100%;
+}
+
 .input-wrapper {
   position: relative;
-  width: 50%;
+  width: 100%;
   margin: 0 auto 30px auto;
 }
 
@@ -112,12 +119,13 @@ body {
 
 input[type="text"],
 input[type="password"] {
+  box-sizing: border-box;
   width: 100%;
+  justify-content: center;
   padding: 10px 10px 10px 36px;
   border: 1px solid #000000;
   border-radius: 10px;
   font-size: 16px;
-  box-sizing: border-box;
 }
 
 button {
