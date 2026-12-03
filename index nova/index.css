@@ -1,0 +1,725 @@
+/*
+ * style.css — Estudos com Jogos (página inicial)
+ *
+ * Tradução em CSS puro das classes Tailwind da index feita no Lovable.
+ * Organização:
+ *   1. Tokens (cores, fontes, raio)
+ *   2. Base
+ *   3. Utilitários pequenos
+ *   4. Topo
+ *   5. Hero
+ *   6. Institucional
+ *   7. Rodapé
+ *   8. Animações
+ *
+ * Breakpoints usados: 640px (sm) e 1024px (lg).
+ */
+
+/* ============================================================
+   1. Tokens
+   ============================================================ */
+:root {
+  --radius: 0.75rem;
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --background: oklch(0.208 0.042 265.755);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.279 0.041 260.031);
+  --primary: oklch(0.746 0.16 232.661);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --destructive: oklch(0.637 0.237 25.331);
+  --border: oklch(1 0 0 / 12%);
+
+  --font-display: "Funnel Display", system-ui, sans-serif;
+  --font-text: "Funnel Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ui: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================================
+   2. Base
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 2px solid oklch(0.82 0.1 232);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* link "pular para o conteúdo" (acessibilidade) */
+.skip {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--foreground);
+  color: var(--background);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip:focus {
+  top: 12px;
+}
+
+/* ============================================================
+   3. Utilitários pequenos
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 2.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: 3.5rem;
+  }
+}
+
+.text-primary {
+  color: var(--primary);
+}
+
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--muted-foreground);
+}
+
+/* ícones (Lucide, desenhados em linha) */
+.icon {
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon--primary {
+  color: var(--primary);
+}
+.icon--nudge,
+.icon--nudge-x {
+  transition: transform 0.15s var(--ease-ui);
+}
+
+/* ============================================================
+   4. Topo
+   ============================================================ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+  background: color-mix(in oklab, var(--background) 80%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--foreground);
+  text-decoration: none;
+}
+.brand__icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  color: var(--primary);
+  transition: border-color 0.15s var(--ease-ui);
+}
+.brand:hover .brand__icon {
+  border-color: color-mix(in oklab, var(--primary) 60%, transparent);
+}
+.brand__name {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    color 0.15s var(--ease-ui),
+    background-color 0.15s var(--ease-ui),
+    border-color 0.15s var(--ease-ui);
+}
+.pill-link:hover {
+  border-color: color-mix(in oklab, var(--primary) 60%, transparent);
+  background: color-mix(in oklab, var(--primary) 10%, transparent);
+}
+.pill-link:hover .icon--nudge {
+  transform: translate(0.125rem, -0.125rem);
+}
+
+/* ============================================================
+   5. Hero
+   ============================================================ */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklab, var(--primary) 10%, transparent),
+    transparent,
+    transparent
+  );
+}
+.hero__glow {
+  position: absolute;
+  top: -10rem;
+  left: 50%;
+  width: 34rem;
+  height: 34rem;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--primary) 10%, transparent);
+  filter: blur(64px);
+  pointer-events: none;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.hero__grid {
+  display: grid;
+  align-items: center;
+  gap: 4rem;
+  padding-block: 6rem;
+}
+@media (min-width: 1024px) {
+  .hero__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3rem;
+    padding-block: 8rem;
+  }
+  .hero__copy {
+    grid-column: span 7;
+  }
+  .hero__art-col {
+    grid-column: span 5;
+  }
+}
+
+.hero__label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.hero__dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background: var(--destructive);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.hero__title {
+  margin-top: 1.75rem;
+  font-size: 3.1rem;
+  line-height: 0.95;
+}
+@media (min-width: 640px) {
+  .hero__title {
+    font-size: 4.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .hero__title {
+    font-size: 5.4rem;
+  }
+}
+.hero__title-soft {
+  font-weight: 300;
+  color: var(--muted-foreground);
+}
+.hero__title-strong {
+  font-weight: 800;
+}
+
+.hero__lead {
+  max-width: 36rem;
+  margin-top: 1.75rem;
+  font-size: 1.125rem;
+  line-height: 1.625;
+  color: var(--muted-foreground);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2.75rem;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.875rem 1.75rem;
+  border-radius: 9999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.15s var(--ease-ui);
+}
+.btn-primary:hover {
+  gap: 1rem;
+  background: color-mix(in oklab, var(--primary) 90%, transparent);
+}
+.btn-primary:hover .icon--nudge-x {
+  transform: translateX(0.125rem);
+}
+
+.link-quiet {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  text-decoration: none;
+  text-underline-offset: 4px;
+  transition: color 0.15s var(--ease-ui);
+}
+.link-quiet:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+}
+
+/* ---------- Ilustração do hero ---------- */
+.art {
+  position: relative;
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+}
+.art__glow {
+  position: absolute;
+  inset: -2rem;
+  border-radius: 3rem;
+  background: color-mix(in oklab, var(--primary) 15%, transparent);
+  filter: blur(64px);
+}
+.art__card {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: color-mix(in oklab, var(--card) 60%, transparent);
+}
+.art__dots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: color-mix(in oklab, var(--primary) 20%, transparent);
+}
+
+.art__rings {
+  position: relative;
+  width: 100%;
+  max-width: 19rem;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+}
+.art__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spin 1s linear infinite;
+}
+.art__ring--outer {
+  color: color-mix(in oklab, var(--primary) 40%, transparent);
+  animation-duration: 26s;
+}
+.art__ring--inner {
+  color: color-mix(in oklab, var(--primary) 70%, transparent);
+  animation-duration: 16s;
+  animation-direction: reverse;
+}
+
+.art__score {
+  position: absolute;
+  inset: 20%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--background) 70%, transparent);
+}
+.art__score-inner {
+  text-align: center;
+}
+.art__score-value {
+  font-family: var(--font-mono);
+  font-size: 1.875rem;
+  line-height: 1.2;
+  font-weight: 500;
+}
+.art__score-label {
+  margin-top: 0.25rem;
+}
+
+.art__bars {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  height: 6rem;
+  margin-top: 2rem;
+}
+.art__bars span {
+  flex: 1;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: color-mix(in oklab, var(--primary) 30%, transparent);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.art__float {
+  position: absolute;
+}
+.art__float--square {
+  left: -0.75rem;
+  top: 3.5rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--destructive) 80%, transparent);
+  animation: bounce 1s infinite;
+}
+.art__float--dot {
+  right: -0.5rem;
+  bottom: 6rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  background: var(--primary);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.art__float--ring {
+  left: 4rem;
+  bottom: -0.75rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid color-mix(in oklab, var(--primary) 60%, transparent);
+  border-radius: 9999px;
+}
+
+/* ============================================================
+   6. Institucional
+   ============================================================ */
+.about {
+  border-top: 1px solid var(--border);
+}
+.about__inner {
+  padding-block: 6rem;
+}
+@media (min-width: 1024px) {
+  .about__inner {
+    padding-block: 8rem;
+  }
+}
+
+.about__head {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+@media (min-width: 640px) {
+  .about__head {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+.about__title {
+  max-width: 32rem;
+  margin-top: 1.25rem;
+  font-size: 2.25rem;
+  line-height: 1.1111;
+  font-weight: 800;
+}
+@media (min-width: 640px) {
+  .about__title {
+    font-size: 3rem;
+    line-height: 1;
+  }
+}
+.about__intro {
+  max-width: 20rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: var(--muted-foreground);
+}
+
+/* ---------- Missão / Visão / Valores ---------- */
+.block {
+  display: grid;
+  gap: 0.75rem;
+  padding-block: 2.5rem;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.15s var(--ease-ui);
+}
+.block:hover {
+  background: color-mix(in oklab, var(--card) 40%, transparent);
+}
+@media (min-width: 640px) {
+  .block {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2rem;
+    padding-inline: 1rem;
+  }
+  .block__num {
+    grid-column: span 2;
+  }
+  .block__title {
+    grid-column: span 4;
+  }
+  .block__text {
+    grid-column: span 6;
+  }
+}
+@media (min-width: 1024px) {
+  .block {
+    padding-block: 3.5rem;
+  }
+}
+.block__num {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  line-height: 1.3333;
+  letter-spacing: -0.03em;
+  color: var(--muted-foreground);
+  transition: color 0.15s var(--ease-ui);
+}
+.block:hover .block__num {
+  color: var(--primary);
+}
+.block__title {
+  font-size: 1.5rem;
+  line-height: 1.3333;
+  font-weight: 600;
+}
+.block__text {
+  color: var(--muted-foreground);
+}
+
+/* ---------- Cartões de valores ---------- */
+.values {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 4rem;
+}
+@media (min-width: 640px) {
+  .values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .values {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.value {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--card) 40%, transparent);
+  transition: all 0.15s var(--ease-ui);
+}
+.value:hover {
+  transform: translateY(-0.25rem);
+  border-color: color-mix(in oklab, var(--primary) 50%, transparent);
+  background: var(--card);
+}
+.value__icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--background);
+  color: var(--primary);
+}
+.value__label {
+  margin-top: 1.75rem;
+  font-weight: 600;
+}
+.value__note {
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: var(--muted-foreground);
+}
+
+/* ============================================================
+   7. Rodapé
+   ============================================================ */
+.footer {
+  border-top: 1px solid var(--border);
+}
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-block: 2.5rem;
+}
+@media (min-width: 640px) {
+  .footer__inner {
+    flex-direction: row;
+  }
+}
+.footer__copy {
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  color: var(--muted-foreground);
+}
+.footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.15s var(--ease-ui);
+}
+.footer__link:hover {
+  color: var(--primary);
+}
+.footer__link:hover .icon--nudge {
+  transform: translate(0.125rem, -0.125rem);
+}
+
+/* ============================================================
+   8. Animações
+   ============================================================ */
+
+/* entrada do hero, uma vez ao carregar */
+[data-enter] {
+  animation: enter 1s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 60ms);
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(6px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-enter],
+  .hero__glow,
+  .hero__dot,
+  .art__ring,
+  .art__bars span,
+  .art__float {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
